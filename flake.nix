@@ -2,7 +2,7 @@
 	description = "Minecraft Fabric mod that makes anvil costs make more sense";
 
 	inputs = {
-		nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+		nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 		flake-utils.url = "github:numtide/flake-utils";
 	};
 
