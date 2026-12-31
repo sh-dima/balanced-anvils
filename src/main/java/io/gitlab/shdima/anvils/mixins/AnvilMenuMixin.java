@@ -10,6 +10,7 @@ import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
@@ -116,6 +117,32 @@ abstract class AnvilMenuMixin extends ItemCombinerMenu {
 		anvils$originalRepairCost = (int) instance.get(type);
 		instance.set(type, value);
 		return null;
+	}
+
+	@Contract(pure = true)
+	@Redirect(
+			method = "createResult",
+			at = @At(
+					value = "INVOKE",
+					target = "Lnet/minecraft/world/item/ItemStack;getOrDefault(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Ljava/lang/Object;",
+					ordinal = 0
+			)
+	)
+	private @NonNull Object preventFirstAnvilUseTax(ItemStack instance, DataComponentType dataComponentType, Object defaultValue) {
+		return 0;
+	}
+
+	@Contract(pure = true)
+	@Redirect(
+			method = "createResult",
+			at = @At(
+					value = "INVOKE",
+					target = "Lnet/minecraft/world/item/ItemStack;getOrDefault(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Ljava/lang/Object;",
+					ordinal = 1
+			)
+	)
+	private @NonNull Object preventSecondAnvilUseTax(ItemStack instance, DataComponentType dataComponentType, Object defaultValue) {
+		return 0;
 	}
 
 	@Redirect(
